@@ -1,0 +1,13 @@
+{
+  "publisher": "Zenodo",
+  "record": 19627322,
+  "doi": "10.5281/zenodo.19627322",
+  "file": "d-d.csv",
+  "url": "https://zenodo.org/api/records/19627322/files/d-d.csv/content",
+  "license": "cc-by-4.0",
+  "published_checksum": "md5:c7212b48154496e459946148c3e809d6",
+  "published_checksum_matches": true,
+  "sha256": "2d41e5088aaa25b4b1d5f61c6791c9a9b2c86ff579aa154b756faefde404abd6",
+  "bytes": 227017688,
+  "transport": "Verified HTTPS byte ranges with exact Content-Range and full-file published checksum"
+}

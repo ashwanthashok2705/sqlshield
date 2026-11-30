@@ -1,0 +1,22 @@
+{
+  "max_url_decode_depth": 3,
+  "decode_hex_literals": true,
+  "normalize_whitespace": true,
+  "word_ngram_range": [
+    1,
+    2
+  ],
+  "word_max_features": 5000,
+  "word_min_df": 2,
+  "word_token_pattern": "(?u)\\b\\w+\\b|--|/\\*|\\*/|!=|<=|>=|<>|==|&&|\\|\\||[;='\\\"#()]",
+  "char_ngram_range": [
+    3,
+    5
+  ],
+  "char_max_features": 10000,
+  "char_min_df": 5,
+  "train_ratio": 0.7,
+  "val_ratio": 0.15,
+  "test_ratio": 0.15,
+  "random_seed": 42
+}

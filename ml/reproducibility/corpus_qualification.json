@@ -1,0 +1,31 @@
+{
+  "source": {
+    "publisher": "Zenodo",
+    "record": 19627322,
+    "doi": "10.5281/zenodo.19627322",
+    "file": "d-d.csv",
+    "url": "https://zenodo.org/api/records/19627322/files/d-d.csv/content",
+    "license": "cc-by-4.0",
+    "published_checksum": "md5:c7212b48154496e459946148c3e809d6",
+    "published_checksum_matches": true,
+    "sha256": "2d41e5088aaa25b4b1d5f61c6791c9a9b2c86ff579aa154b756faefde404abd6",
+    "bytes": 227017688,
+    "transport": "Verified HTTPS byte ranges with exact Content-Range and full-file published checksum"
+  },
+  "counts": {
+    "rows_seen": 1100000,
+    "duplicates_skipped": 777642,
+    "excluded_invalid_or_oversized": 293
+  },
+  "selected": 8743,
+  "selected_labels": {
+    "0": 4103,
+    "1": 4640
+  },
+  "publisher_templates": 46,
+  "contradictory_texts_excluded": 0,
+  "limit_per_template_class": 160,
+  "qualified_corpus_sha256": "243a41ddc9bd39c87d02f35d61c470797a9d1d247c7a7e3228a30e56351f457b",
+  "protocol": "Derived supervised protocol; family-disjoint train/validation/test; not publisher's benign-only unsupervised protocol",
+  "label_limitations": "Publisher-generated sqlmap labels may retain noise; no ground-truth certainty beyond published annotations is claimed."
+}

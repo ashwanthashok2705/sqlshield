@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sqlshield-gateway"
+version = "0.1.0"
+description = "Explicit fail-closed SQLShield operation protection for Python applications"
+readme = "sqlshield_gateway/README.md"
+requires-python = ">=3.12"
+dependencies = ["httpx==0.27.0", "pydantic>=2.7.4,<3"]
+
+[project.optional-dependencies]
+fastapi = ["fastapi>=0.111.0,<1"]
+
+[tool.setuptools.packages.find]
+include = ["sqlshield_gateway*"]
+
+[tool.setuptools.package-data]
+sqlshield_gateway = ["py.typed"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+exclude = ["backend/alembic"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = [
+    "B008",  # Allow Depends() in FastAPI endpoint signature defaults
+    "F821",  # Forward-referenced SQLAlchemy model names in type annotations
+    "E501",  # Line too long (managed by formatter)
+    "B905",  # zip() without explicit strict= parameter
+    "UP042", # Class inherits from both str and Enum
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["backend", "ml"]

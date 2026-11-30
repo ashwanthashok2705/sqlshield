@@ -1,0 +1,88 @@
+{
+  "status": "NEWLY_TRAINED_QUALIFICATION_REPLACEMENT",
+  "original_artifacts_loaded": false,
+  "seed": 16523,
+  "fixed_operating_threshold": 0.21,
+  "conflicting_texts_removed": 0,
+  "split_counts": {
+    "train": {
+      "total": 6295,
+      "benign": 2935,
+      "attack": 3360,
+      "groups": 32
+    },
+    "validation": {
+      "total": 699,
+      "benign": 379,
+      "attack": 320,
+      "groups": 7
+    },
+    "test": {
+      "total": 1749,
+      "benign": 789,
+      "attack": 960,
+      "groups": 7
+    }
+  },
+  "zero_group_leakage": true,
+  "zero_duplicate_leakage": true,
+  "training_groups_used_for_calibration": true,
+  "feature_dimension": 15052,
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "shap": "0.54.1",
+    "pandas": "3.1.1"
+  },
+  "artifacts": {
+    "explainability/background_sample.npz": "bb71a4c94ded6acef83ce533d7b395b01a131bd27d7c80cb3b0c13610abc8d57",
+    "anomaly/isolation_forest_metadata.json": "012c6c2bc7ac16a1e97430cff2216631be65f05a63d7ff27d5e3bb0f6750b0aa",
+    "anomaly/isolation_forest_model.joblib": "7c3f035dab4c5ea175571122def9affd5db98899173c373d1e1ce22c13873d98",
+    "models/champion_model_metadata.json": "1b5a1f7dda5d376283c4a2e7f37a4637c07d56b40685c645afe5863e14f901de",
+    "models/champion_model.joblib": "927c3990c61fe4356cecc4dd38be7be11bca90db45432fb4b65aeb3e2280b9a7",
+    "preprocessing/feature_metadata.json": "a96d709a24ef2661a7ddc8dff5a019da09548aa67bc83ced1d7927cbbb71804b",
+    "preprocessing/feature_extractor.joblib": "da05f9db61966a3c856325e5121dd6c081c07768e5fa91653f0b651dd9db81aa",
+    "preprocessing/fitted_pipeline.joblib": "a5bf78e9ed6e2dbf9e17562a12230daca8502ed085aafd1934d833477d87d333"
+  },
+  "validation_metrics": {
+    "accuracy": 0.9914163090128756,
+    "precision": 1.0,
+    "recall": 0.98125,
+    "f1": 0.9905362776025236,
+    "roc_auc": 0.9988044195250659,
+    "pr_auc": 0.9988797517614288,
+    "tn": 379,
+    "fp": 0,
+    "fn": 6,
+    "tp": 314,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.01875,
+    "support": 699
+  },
+  "test_metrics": {
+    "accuracy": 0.906232132647227,
+    "precision": 0.8566308243727598,
+    "recall": 0.9958333333333333,
+    "f1": 0.9210019267822736,
+    "roc_auc": 0.9840330587241234,
+    "pr_auc": 0.9885210062045208,
+    "tn": 629,
+    "fp": 160,
+    "fn": 4,
+    "tp": 956,
+    "false_positive_rate": 0.20278833967046894,
+    "false_negative_rate": 0.004166666666666667,
+    "support": 1749
+  },
+  "elapsed_seconds": 13.42252190700674,
+  "script_sha256": "3aba383602df7cca606557891fd1600984581f0904516112901ad8e213187679",
+  "dataset_sha256": "243a41ddc9bd39c87d02f35d61c470797a9d1d247c7a7e3228a30e56351f457b",
+  "scope_limitations": [
+    "Small curated corpus; no claim of original-model accuracy",
+    "Published-source replacement and earlier synthetic/CRS attempt are kept distinct; see input hash",
+    "Published labels may have residual noise and the selected corpus is not a production-population oracle",
+    "No production model or threshold changed"
+  ]
+}

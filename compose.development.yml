@@ -1,0 +1,31 @@
+# Local PostgreSQL, with an optional API profile. Use this file alone.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-sqlshield}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a local POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-sqlshield_db}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - development_pgdata:/var/lib/postgresql/data
+  backend:
+    profiles: ["api"]
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      ENVIRONMENT: development
+      POSTGRES_SERVER: db
+      POSTGRES_USER: ${POSTGRES_USER:-sqlshield}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a local POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-sqlshield_db}
+      ALLOW_ANONYMOUS_DETECTION: ${ALLOW_ANONYMOUS_DETECTION:-false}
+      DETECTION_SERVICE_KEYS: ${DETECTION_SERVICE_KEYS:-[]}
+    ports:
+      - "127.0.0.1:8001:8001"
+    depends_on:
+      - db
+volumes:
+  development_pgdata:

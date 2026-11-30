@@ -1,0 +1,70 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: sqlshield-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-sqlshield}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-sqlshield_db}
+    # PostgreSQL stays on the internal Compose network.
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sqlshield} -d ${POSTGRES_DB:-sqlshield_db}" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: sqlshield-backend
+    environment:
+      - POSTGRES_SERVER=db
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=${POSTGRES_USER:-sqlshield}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB:-sqlshield_db}
+      - SECRET_KEY=${SECRET_KEY:?Set SECRET_KEY}
+      - IP_HASH_SECRET=${IP_HASH_SECRET:?Set IP_HASH_SECRET}
+      - CORS_ORIGINS=["http://localhost:5173", "http://localhost:3000", "http://localhost:80", "http://127.0.0.1:3000"]
+      - BACKEND_HOST=0.0.0.0
+      - BACKEND_PORT=8001
+      - ENVIRONMENT=production
+      - DEBUG=False
+      - ALLOW_ANONYMOUS_DETECTION=${ALLOW_ANONYMOUS_DETECTION:-false}
+      - DETECTION_SERVICE_KEYS=${DETECTION_SERVICE_KEYS:-[]}
+      - BOOTSTRAP_ADMIN=${BOOTSTRAP_ADMIN:-false}
+      - DEFAULT_ADMIN_USERNAME=${DEFAULT_ADMIN_USERNAME:-admin}
+      - DEFAULT_ADMIN_EMAIL=${DEFAULT_ADMIN_EMAIL:-admin@sqlshield.io}
+      - DEFAULT_ADMIN_PASSWORD=${DEFAULT_ADMIN_PASSWORD:-}
+    ports:
+      - "8001:8001"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8001/api/v1/health" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: sqlshield-frontend
+    ports:
+      - "3001:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+    driver: local

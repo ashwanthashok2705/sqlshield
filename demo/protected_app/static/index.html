@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQLShield protected catalog</title><link rel="stylesheet" href="/static/demo.css"></head>
+<body><main><h1>SQLShield protected catalog</h1>
+<p>Each search is inspected before the database operation. Parameterized SQL separately protects query structure.</p>
+<form id="search-form"><label for="search">Product search (maximum 256 characters)</label>
+<input id="search" name="search" maxlength="256" required placeholder="Notebook"><button>Inspect and search</button></form>
+<section aria-live="polite"><h2>Enforcement result</h2><pre id="outcome">No request submitted.</pre><ul id="results"></ul></section>
+<p>A rejection does not prove that the input could exploit a parameterized query. Decisions shown here come from the configured detector; examples are not guaranteed ML predictions.</p>
+</main><script src="/static/demo.js" defer></script></body></html>

@@ -1,0 +1,8 @@
+body { background: #102032; color: #eef4fb; font: 17px system-ui,sans-serif; margin: 0; }
+main { max-width: 760px; margin: 3rem auto; padding: 1.5rem; }
+form,section { background: #1c3349; padding: 1.5rem; border-radius: 10px; margin: 1rem 0; }
+label { display: block; margin-bottom: .5rem; }
+input,button { font: inherit; padding: .7rem; border-radius: 5px; border: 1px solid #9bb3c9; }
+input { width: min(90%,440px); margin-bottom: .5rem; }
+button { cursor: pointer; background: #a6e9cf; color: #102032; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }

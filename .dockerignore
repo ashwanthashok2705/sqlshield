@@ -1,0 +1,46 @@
+# Virtual environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Node dependencies and build artifacts
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Git and OS metadata
+.git/
+.gitignore
+.dockerignore
+.vscode/
+.idea/
+*.log
+
+# ML raw and heavy data
+ml/data/raw/*
+!ml/data/raw/.gitkeep
+ml/data/processed/*
+!ml/data/processed/.gitkeep
+ml/artifacts/*.joblib
+ml/artifacts/*.pkl
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Private host configuration and retained execution workspaces
+.env
+.env.*
+!.env.example
+scratch/
+private/
+backups/
+*.pem
+*.key
+*.pfx
+*.sqlite*
+*.db
